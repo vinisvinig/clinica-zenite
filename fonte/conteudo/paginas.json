@@ -1,0 +1,72 @@
+{
+  "inicio": {
+    "seo_titulo": "{nome_completo} | 7 especialidades na Beira-Mar Norte, Florianópolis",
+    "seo_descricao": "Clínica médica, cardiologia, dermatologia, ginecologia, pediatria, ortopedia e endocrinologia no mesmo andar, em Florianópolis. Consulta sem pressa. Agende pelo WhatsApp.",
+    "olha": "Olha o céu",
+    "titulo": "Clínica médica em Florianópolis. Sete especialidades, nenhuma pressa.",
+    "manifesto": "Lembra de deitar na grama e achar formas nas nuvens? Ninguém tinha pressa. A gente quer que ir ao médico seja assim.",
+    "manifesto_destaque": ["formas", "nuvens?", "pressa.", "assim."],
+    "esp_titulo": "Cada especialidade tem a sua nuvem.",
+    "esp_lead": "Escolha pelo que você está sentindo. Na dúvida, comece pela clínica médica.",
+    "promessas": [
+      { "valor": "40", "unidade": "min", "texto": "de primeira consulta. Dá tempo de contar a história inteira." },
+      { "valor": "3", "unidade": "dias", "texto": "úteis, no máximo, até o especialista." },
+      { "valor": "7", "unidade": "salas", "texto": "no mesmo andar, todas com janela pro céu." }
+    ],
+    "passos_titulo": "Marcar é leve assim.",
+    "passos": [
+      { "titulo": "Você manda um oi", "texto": "Pelo WhatsApp ou telefone. A recepção responde em minutos, no horário de atendimento." },
+      { "titulo": "Escolhe o horário", "texto": "Manhã, tarde ou sábado. Especialista em até 3 dias úteis." },
+      { "titulo": "Chega e respira", "texto": "Sem fila na recepção. A gente lembra você na véspera." }
+    ],
+    "equipe_titulo": "Quem atende você.",
+    "equipe_lead": "Nome, CRM e RQE à mostra antes de você chegar."
+  },
+  "sobre": {
+    "forma": "casa",
+    "seo_titulo": "Sobre a clínica | {nome_completo}, Florianópolis",
+    "seo_descricao": "Desde 2014 na Beira-Mar Norte: consulta de 40 minutos, sete especialidades no mesmo andar e médicos com nome e registro à mostra.",
+    "titulo": "Depois da correria, céu limpo.",
+    "lead": "Zênite é o ponto mais alto do céu, onde o sol fica ao meio-dia. A clínica nasceu de uma ideia simples: cuidar da saúde não pode ser mais cansativo que a doença. Sete especialidades no 8º andar, uma recepção que responde e consulta com tempo.",
+    "numeros": [
+      { "valor": "2014", "rotulo": "ano em que abrimos" },
+      { "valor": "7", "rotulo": "especialidades no mesmo andar" },
+      { "valor": "3", "rotulo": "dias úteis até o especialista" },
+      { "valor": "40", "rotulo": "minutos de primeira consulta" }
+    ],
+    "principios_titulo": "Três coisas que não mudam com o tempo.",
+    "principios": [
+      { "titulo": "Consulta com tempo", "texto": "40 minutos na primeira consulta. Dá para contar a história inteira e sair sem dúvida." },
+      { "titulo": "Tudo no mesmo andar", "texto": "Eletrocardiograma e coleta de exames de rotina a poucos passos do consultório." },
+      { "titulo": "Médico com nome e registro", "texto": "Cada profissional aparece com CRM e RQE. Você sabe com quem vai falar antes de chegar." }
+    ]
+  },
+  "especialidades": {
+    "forma": "cruz",
+    "seo_titulo": "Especialidades | {nome_completo}, Florianópolis",
+    "seo_descricao": "Clínica médica, cardiologia, dermatologia, ginecologia, pediatria, ortopedia e endocrinologia na Beira-Mar Norte. Veja quando procurar cada uma.",
+    "titulo": "Sete especialidades, um andar.",
+    "lead": "Escolha pelo que você está sentindo. Se ficar em dúvida, comece pela clínica médica: a Dra. Luana encaminha você aqui dentro mesmo."
+  },
+  "equipe": {
+    "forma": "sorriso",
+    "seo_titulo": "Equipe médica | {nome_completo}, Florianópolis",
+    "seo_descricao": "Conheça os médicos da {nome}: nome, especialidade, CRM e RQE de cada um. Agende direto com quem vai atender você.",
+    "titulo": "Gente que não olha o relógio.",
+    "lead": "Sete médicos, cada um com nome, CRM e RQE à mostra. Agende direto com quem vai atender você."
+  },
+  "contato": {
+    "forma": "oi",
+    "seo_titulo": "Contato e agendamento | {nome_completo}, Florianópolis",
+    "seo_descricao": "Agende pelo WhatsApp ou telefone. Av. Beira-Mar Norte, Centro, Florianópolis. Segunda a sexta das 7h às 19h e sábado das 8h às 12h.",
+    "titulo": "Diz oi pra gente.",
+    "lead": "Preencha em 20 segundos e a mensagem abre pronta no WhatsApp da recepção.",
+    "faq": [
+      { "p": "Vocês atendem convênio?", "r": "Sim, os principais planos de saúde, além de consulta particular. Confirme o seu plano com a recepção antes de agendar." },
+      { "p": "O que levar na primeira consulta?", "r": "Documento com foto, carteirinha do plano (se tiver) e exames recentes. Uma lista dos remédios que você usa ajuda muito." },
+      { "p": "Fazem exames na clínica?", "r": "Eletrocardiograma e coleta de exames de rotina, no próprio 8º andar. Exames de imagem são encaminhados para laboratórios parceiros." },
+      { "p": "Tem estacionamento?", "r": "O prédio tem estacionamento rotativo com entrada pela rua de trás. Ônibus da Beira-Mar param na frente." },
+      { "p": "Como remarcar ou cancelar?", "r": "Pelo mesmo WhatsApp, até 24 horas antes. Assim o horário fica livre para outro paciente." }
+    ]
+  }
+}

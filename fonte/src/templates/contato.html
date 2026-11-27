@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_partes.html" import topo %}
+{% block conteudo %}
+{% set t = p.contato %}
+{{ topo(t, 'Contato e agendamento', raiz, t.forma, 'nuvem-1') }}
+
+<section class="contato pad" aria-label="Agendamento">
+  <form class="form" id="form-agenda" novalidate>
+    <h2 class="form-titulo">Pedir horário</h2>
+    <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required placeholder="Como podemos te chamar?"></label>
+    <label class="campo"><span>Especialidade</span>
+      <select name="esp">
+        <option value="">Ainda não sei, quero ajuda</option>
+        {% for e in esp %}<option value="{{ e.slug }}" data-nome="{{ e.nome }}" data-medico="{{ medico_de[e.slug].nome }}">{{ e.nome }} · {{ medico_de[e.slug].nome }}</option>{% endfor %}
+      </select>
+    </label>
+    <fieldset class="campo">
+      <legend>Melhor período</legend>
+      <div class="periodos">
+        {% for v in ['Manhã', 'Tarde', 'Sábado'] %}<label class="periodo"><input type="radio" name="periodo" value="{{ v }}"{{ ' checked' if loop.first }}><span>{{ v }}</span></label>{% endfor %}
+      </div>
+    </fieldset>
+    <label class="campo"><span>Quer contar algo? <small>(opcional)</small></span><textarea name="msg" rows="3" placeholder="Ex.: primeira consulta, tenho convênio X"></textarea></label>
+    <button class="btn btn-ceu btn-grande" type="submit">Abrir no WhatsApp <span aria-hidden="true">→</span></button>
+    <p class="form-nota">Nada é salvo neste site. A mensagem só sai quando você tocar em enviar no WhatsApp.</p>
+  </form>
+
+  <div class="infos">
+    <div class="info">
+      <h2 class="rotulo">Telefone</h2>
+      <a class="info-grande" href="tel:{{ c.telefone_link }}">{{ c.telefone }}</a>
+      <p>WhatsApp {{ c.whatsapp_exibicao }}</p>
+    </div>
+    <div class="info">
+      <h2 class="rotulo">Endereço</h2>
+      <p class="info-media">{{ c.endereco }}<br>{{ c.complemento }}, {{ c.bairro }}</p>
+      <p>{{ c.cidade }} · {{ c.uf }} · CEP {{ c.cep }}</p>
+      <a class="link-seta" href="https://www.google.com/maps/search/?api=1&amp;query={{ (c.endereco ~ ', ' ~ c.cidade ~ ' ' ~ c.uf) | urlencode }}" target="_blank" rel="noopener">Como chegar</a>
+    </div>
+    <div class="info">
+      <h2 class="rotulo">Horário</h2>
+      <dl class="horas">{% for h in c.horarios %}<div><dt>{{ h.dias }}</dt><dd>{{ h.horas }}</dd></div>{% endfor %}<div><dt>Domingo e feriados</dt><dd>Fechado</dd></div></dl>
+      <p class="agora" data-horarios='{{ c.horarios | tojson }}'></p>
+    </div>
+  </div>
+</section>
+
+<section class="faq pad" aria-labelledby="faq-t">
+  <h2 id="faq-t" class="titulo-sec">Antes de vir</h2>
+  <div class="faq-lista">
+    {% for f in t.faq %}
+    <details><summary>{{ f.p }}<i aria-hidden="true"></i></summary><p>{{ f.r }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

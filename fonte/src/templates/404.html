@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_partes.html" import topo %}
+{% block conteudo %}
+{% set t = {'titulo': 'Essa página sumiu no céu.', 'lead': 'O endereço pode ter mudado. Volte para o início ou fale com a recepção.'} %}
+{% call topo(t, 'Página não encontrada', raiz, '?', 'nuvem-2') %}
+<p class="acoes"><a class="btn btn-nuvem btn-grande" href="{{ raiz }}">Voltar ao início</a></p>
+{% endcall %}
+{% endblock %}

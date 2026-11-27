@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "_partes.html" import ceu, janela, chamada %}
+{% block conteudo %}
+{% set t = p.inicio %}
+{% set ordem = ['cardiologia', 'pediatria', 'dermatologia', 'endocrinologia', 'ginecologia', 'ortopedia', 'clinica-medica'] %}
+{% set por_esp = {} %}{% for e in esp %}{% set _ = por_esp.update({e.slug: e}) %}{% endfor %}
+{% set roda = [] %}{% for s in ordem if s in por_esp %}{% set _ = roda.append(por_esp[s]) %}{% endfor %}
+{% for e in esp if e not in roda %}{% set _ = roda.append(e) %}{% endfor %}
+<section class="palco palco-inicio">
+  {{ ceu(roda | map(attribute='forma') | join(','), raiz, roda[0].forma) }}
+  <a class="legenda" href="{{ raiz }}especialidades/#{{ roda[0].slug }}" data-legendas='{{ roda | map(attribute="slug") | list | tojson }}'
+     data-pareces='{{ roda | map(attribute="parece") | list | tojson }}' data-nomes='{{ roda | map(attribute="nome") | list | tojson }}' data-salas='{{ roda | map(attribute="sala") | list | tojson }}'>
+    <span class="legenda-olha">{{ t.olha }}</span>
+    <span class="legenda-parece">Parece <b>{{ roda[0].parece }}</b>.</span>
+    <span class="legenda-esp"><span class="legenda-nome">{{ roda[0].nome }}</span> · sala <span class="legenda-sala">{{ roda[0].sala }}</span> <i aria-hidden="true">→</i></span>
+  </a>
+  <div class="palco-texto pad">
+    <h1>{{ t.titulo }}</h1>
+    <div class="acoes">
+      <a class="btn btn-nuvem btn-grande" href="{{ raiz }}contato/" data-wa="Olá! Gostaria de agendar uma consulta.">Agendar consulta <span aria-hidden="true">→</span></a>
+      <a class="link-seta link-claro" href="{{ raiz }}especialidades/">Ver especialidades</a>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto pad">
+  <img class="manifesto-nuvem" src="{{ raiz }}assets/nuvens/nuvem-3.webp" alt="" aria-hidden="true" loading="lazy">
+  <p class="manifesto-texto" data-palavras data-fortes='{{ t.manifesto_destaque | tojson }}'>{{ t.manifesto }}</p>
+</section>
+
+<section class="promessas pad" aria-label="O que a gente promete">
+  <ul role="list">
+    {% for n in t.promessas %}
+    <li class="revela"><b><span data-conta="{{ n.valor }}">{{ n.valor }}</span><small>{{ n.unidade }}</small></b><p>{{ n.texto }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="esp-home pad" aria-labelledby="esp-t">
+  <header class="sec-topo">
+    <p class="rotulo">Especialidades</p>
+    <h2 id="esp-t" class="titulo-sec">{{ t.esp_titulo }}</h2>
+    <p class="sec-lead">{{ t.esp_lead }}</p>
+  </header>
+  <ul class="nuvens-grade" role="list">
+    {% for e in esp %}
+    <li class="revela">
+      <a class="cartao" href="{{ raiz }}especialidades/#{{ e.slug }}">
+        <span class="cartao-ceu"><img src="{{ raiz }}assets/nuvens/{{ e.forma }}.webp" alt="" loading="lazy" decoding="async"><span class="cartao-sala">Sala {{ e.sala }}</span></span>
+        <span class="cartao-base"><strong>{{ e.nome }}</strong><span>{{ e.curto }}</span></span>
+      </a>
+    </li>
+    {% endfor %}
+    <li class="revela">
+      <a class="cartao cartao-duvida" href="{{ raiz }}contato/" data-wa="Olá! Não sei qual especialidade procurar. Podem me ajudar?">
+        <span class="cartao-duvida-q" aria-hidden="true">?</span>
+        <span class="cartao-base"><strong>Não sabe por onde começar?</strong><span>Conta o que está sentindo. A recepção indica.</span></span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="passos pad" aria-labelledby="passos-t">
+  <h2 id="passos-t" class="titulo-sec">{{ t.passos_titulo }}</h2>
+  <div class="rastro" aria-hidden="true"><svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M0 50 C 250 50, 300 10, 500 18 S 800 40, 1000 8"/></svg><span class="aviaozinho"></span></div>
+  <ol class="passos-lista">
+    {% for s in t.passos %}
+    <li class="revela"><span class="passo-num" aria-hidden="true">{{ loop.index }}</span><h3>{{ s.titulo }}</h3><p>{{ s.texto }}</p></li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="time" aria-labelledby="time-t">
+  <header class="sec-topo pad">
+    <h2 id="time-t" class="titulo-sec">{{ t.equipe_titulo }}</h2>
+    <p class="sec-lead">{{ t.equipe_lead }}</p>
+  </header>
+  <ul class="time-fila" role="list">
+    {% for m in equipe %}
+    <li><a href="{{ raiz }}equipe/#{{ m.slug }}" class="pessoa">{{ janela(m, raiz) }}<span class="pessoa-nome"><b>{{ m.nome }}</b>{{ m.titulo }}<small>{{ m.crm }}</small></span></a></li>
+    {% endfor %}
+  </ul>
+  <div class="pad"><a class="link-seta" href="{{ raiz }}equipe/">Conhecer a equipe</a></div>
+</section>
+
+{{ chamada(c, raiz) }}
+{% endblock %}

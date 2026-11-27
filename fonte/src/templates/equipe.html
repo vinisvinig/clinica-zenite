@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_partes.html" import topo, janela, chamada %}
+{% block conteudo %}
+{% set t = p.equipe %}
+{{ topo(t, 'Equipe médica', raiz, t.forma, t.forma) }}
+
+<div class="filtro pad" role="group" aria-label="Filtrar por especialidade">
+  <button type="button" class="chip" aria-pressed="true" data-filtro="">Todos</button>
+  {% for e in esp %}<button type="button" class="chip" aria-pressed="false" data-filtro="{{ e.slug }}">{{ e.nome }}</button>{% endfor %}
+</div>
+
+<ul class="cards pad" role="list">
+  {% for m in equipe %}
+  <li class="card" id="{{ m.slug }}" data-esp="{{ m.especialidade }}">
+    {{ janela(m, raiz, 'card-foto') }}
+    <div class="card-texto">
+      <p class="card-esp">{{ m.titulo }}</p>
+      <h2 class="card-nome">{{ m.nome }}</h2>
+      <p class="card-reg">{{ m.crm }} · {{ m.rqe }}</p>
+      <p class="card-frase">“{{ m.frase }}”</p>
+      <p class="card-form">{{ m.formacao }}</p>
+      <a class="btn btn-ceu" href="{{ raiz }}contato/?esp={{ m.especialidade }}" data-wa="Olá! Gostaria de agendar uma consulta com {{ m.nome }}.">Agendar com {{ m.primeiro }}</a>
+    </div>
+  </li>
+  {% endfor %}
+  <li class="card card-cta" data-esp="">
+    <img src="{{ raiz }}assets/nuvens/nuvem-1.webp" alt="" aria-hidden="true" loading="lazy">
+    <h2>Não sabe com quem marcar?</h2>
+    <p>Conta o que você está sentindo. A recepção indica o médico certo, sem você precisar adivinhar a especialidade.</p>
+    <a class="btn btn-nuvem btn-grande" href="{{ raiz }}contato/" data-wa="Olá! Não sei com qual médico marcar. Podem me ajudar?">Pedir ajuda pelo WhatsApp <span aria-hidden="true">→</span></a>
+  </li>
+</ul>
+
+{{ chamada(c, raiz) }}
+{% endblock %}

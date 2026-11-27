@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vinisvinig.github.io/clinica-zenite/sitemap.xml

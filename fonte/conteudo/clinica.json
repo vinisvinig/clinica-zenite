@@ -1,0 +1,49 @@
+{
+  "nome": "Zênite",
+  "nome_completo": "Clínica Zênite",
+  "slogan": "Consulta sem pressa, com vista pro céu.",
+  "cidade": "Florianópolis",
+  "uf": "SC",
+  "bairro": "Centro",
+  "endereco": "Av. Beira-Mar Norte, 2400",
+  "complemento": "8º andar",
+  "cep": "88015-000",
+  "geo": {
+    "lat": -27.5866,
+    "lng": -48.5459
+  },
+  "telefone": "(48) 3000-0000",
+  "telefone_link": "+554830000000",
+  "whatsapp": "",
+  "whatsapp_exibicao": "(48) 90000-0000",
+  "email": "contato@clinicazenite.com.br",
+  "instagram": "clinicazenite",
+  "horarios": [
+    {
+      "dias": "Segunda a sexta",
+      "horas": "7h às 19h",
+      "abre": "07:00",
+      "fecha": "19:00",
+      "schema": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ]
+    },
+    {
+      "dias": "Sábado",
+      "horas": "8h às 12h",
+      "abre": "08:00",
+      "fecha": "12:00",
+      "schema": [
+        "Saturday"
+      ]
+    }
+  ],
+  "fundacao": "2014",
+  "diretor_tecnico": "luana-teixeira",
+  "url": "https://vinisvinig.github.io/clinica-zenite/",
+  "aviso": "Site conceito para portfólio. Clínica, médicos, CRMs e endereço são fictícios."
+}

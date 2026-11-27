@@ -1,0 +1,41 @@
+{# céu ao vivo no topo de cada página: canvas WebGL + reserva estática (sem WebGL, ou antes de carregar) #}
+{% macro ceu(formas, raiz, reserva) -%}
+<div class="ceu-fundo" aria-hidden="true">
+  {% if reserva %}<img class="ceu-reserva" src="{{ raiz }}assets/nuvens/{{ reserva }}.webp" alt="" decoding="async">{% endif %}
+  <canvas class="ceu" data-formas="{{ formas }}" data-alvo=".palco-alvo" data-limpo=".palco-texto" data-banco="110"></canvas>
+</div>
+<div class="palco-alvo" aria-hidden="true"></div>
+{%- endmacro %}
+
+{# janela em arco com o céu dentro e o médico na frente #}
+{% macro janela(m, raiz, classe='', pequena=true, carregar='lazy') -%}
+<figure class="janela {{ classe }}">
+  <span class="janela-ceu" aria-hidden="true"><i class="janela-nuvem"></i></span>
+  <img src="{{ raiz }}assets/img/{{ m.foto | replace('.webp', '-p.webp') if pequena else m.foto }}" alt="{{ m.nome }}, {{ m.titulo | lower }}" loading="{{ carregar }}" decoding="async">
+</figure>
+{%- endmacro %}
+
+{% macro chamada(c, raiz) -%}
+<section class="chamada" aria-labelledby="chamada-t">
+  <div class="ceu-fundo" aria-hidden="true"><canvas class="ceu" data-formas="" data-limpo=".chamada-dentro" data-banco="110"></canvas></div>
+  <div class="chamada-dentro pad">
+    <h2 id="chamada-t" class="chamada-titulo">Marque sua consulta.<br><span>Com calma.</span></h2>
+    <div class="chamada-acoes">
+      <a class="btn btn-nuvem btn-grande" href="{{ raiz }}contato/" data-wa="Olá! Gostaria de agendar uma consulta.">Agendar pelo WhatsApp <span aria-hidden="true">→</span></a>
+      <a class="chamada-tel" href="tel:{{ c.telefone_link }}">ou ligue {{ c.telefone }}</a>
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro topo(t, rotulo, raiz, forma, reserva=none) -%}
+<section class="palco palco-pagina">
+  {{ ceu(forma, raiz, reserva) }}
+  <div class="palco-texto pad">
+    <p class="rotulo rotulo-claro">{{ rotulo }}</p>
+    <h1>{{ t.titulo }}</h1>
+    {% if t.lead %}<p class="palco-lead">{{ t.lead }}</p>{% endif %}
+    {{ caller() if caller }}
+  </div>
+</section>
+{%- endmacro %}

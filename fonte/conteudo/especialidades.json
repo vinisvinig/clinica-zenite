@@ -1,0 +1,23 @@
+[
+  { "slug": "clinica-medica", "nome": "Clínica Médica", "forma": "cruz", "parece": "uma cruz de farmácia", "curto": "Check-up e o primeiro olhar", "sala": "801",
+    "descricao": "A porta de entrada. Check-up, pressão, colesterol, aquele cansaço que não passa. Se precisar de outra especialidade, você já sai encaminhado aqui dentro.",
+    "quando": ["Check-up anual", "Pressão ou glicose alterada", "Cansaço, febre ou dor sem motivo claro", "Renovar receitas de uso contínuo"] },
+  { "slug": "cardiologia", "nome": "Cardiologia", "forma": "coracao", "parece": "um coração", "curto": "Coração no ritmo certo", "sala": "802",
+    "descricao": "Avaliação do coração para quem sente algo diferente, tem histórico na família ou vai começar a treinar. Eletrocardiograma feito no mesmo andar.",
+    "quando": ["Palpitação ou falta de ar", "Dor no peito ao fazer esforço", "Liberação para atividade física", "Histórico de infarto na família"] },
+  { "slug": "dermatologia", "nome": "Dermatologia", "forma": "sol", "parece": "um sol", "curto": "Pele, cabelo e unhas", "sala": "803",
+    "descricao": "Do mapeamento de pintas à acne que voltou. Em cidade de praia, prevenção é metade do tratamento.",
+    "quando": ["Pinta que mudou de cor ou tamanho", "Acne ou manchas", "Queda de cabelo", "Coceira ou alergia de pele"] },
+  { "slug": "ginecologia", "nome": "Ginecologia", "forma": "flor", "parece": "uma flor", "curto": "Saúde da mulher, em todas as fases", "sala": "804",
+    "descricao": "Preventivo, contracepção, gestação e menopausa, com tempo para conversar sem pressa.",
+    "quando": ["Preventivo anual", "Escolha de método contraceptivo", "Planejamento de gestação", "Sintomas da menopausa"] },
+  { "slug": "pediatria", "nome": "Pediatria", "forma": "ursinho", "parece": "um ursinho", "curto": "Do primeiro mês à adolescência", "sala": "805",
+    "descricao": "Crescimento, vacinas em dia e aquela febre de domingo. Sala de espera própria, com janela baixa para as crianças verem o céu.",
+    "quando": ["Consultas de puericultura", "Febre, tosse ou dor de ouvido", "Calendário de vacinas", "Dúvidas sobre alimentação e sono"] },
+  { "slug": "ortopedia", "nome": "Ortopedia", "forma": "osso", "parece": "um osso", "curto": "Ossos, músculos e articulações", "sala": "806",
+    "descricao": "Dor nas costas, joelho que reclama na trilha, lesão do futevôlei. Avaliação e plano para você voltar a se mexer.",
+    "quando": ["Dor nas costas ou no pescoço", "Entorse ou lesão no esporte", "Dor no joelho ou no ombro", "Formigamento nas mãos"] },
+  { "slug": "endocrinologia", "nome": "Endocrinologia", "forma": "borboleta", "parece": "uma borboleta (como a tireoide)", "curto": "Hormônios e metabolismo", "sala": "807",
+    "descricao": "Tireoide, diabetes, colesterol e peso, com acompanhamento contínuo e metas que cabem na sua rotina.",
+    "quando": ["Diabetes ou pré-diabetes", "Alterações na tireoide", "Ganho ou perda de peso sem explicação", "Colesterol alto"] }
+]

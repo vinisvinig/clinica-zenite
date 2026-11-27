@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_partes.html" import topo, chamada %}
+{% block conteudo %}
+{% set t = p.especialidades %}
+{{ topo(t, 'Especialidades', raiz, t.forma, t.forma) }}
+
+<nav class="indice" aria-label="Especialidades">
+  <div class="indice-trilho pad">
+    {% for e in esp %}<a href="#{{ e.slug }}">{{ e.nome }}</a>{% endfor %}
+  </div>
+</nav>
+
+{% for e in esp %}{% set m = medico_de[e.slug] %}
+<section class="esp pad{{ ' esp-inv' if loop.index is even }}" id="{{ e.slug }}" aria-labelledby="t-{{ e.slug }}">
+  <div class="esp-texto">
+    <p class="esp-meta"><b>{{ '%02d' % loop.index }}</b> Sala {{ e.sala }} · {{ c.complemento }}</p>
+    <h2 id="t-{{ e.slug }}" class="esp-nome">{{ e.nome }}</h2>
+    <p class="esp-desc">{{ e.descricao }}</p>
+    <h3 class="rotulo">Quando procurar</h3>
+    <ul class="esp-quando">{% for q in e.quando %}<li>{{ q }}</li>{% endfor %}</ul>
+    <a class="btn btn-ceu" href="{{ raiz }}contato/?esp={{ e.slug }}" data-wa="Olá! Gostaria de agendar uma consulta de {{ e.nome }} com {{ m.nome }}.">Agendar {{ e.nome | lower }}</a>
+  </div>
+  <a class="esp-ceu" href="{{ raiz }}equipe/#{{ m.slug }}">
+    <img class="esp-nuvem" src="{{ raiz }}assets/nuvens/{{ e.forma }}.webp" alt="" loading="lazy" decoding="async">
+    <img class="esp-medico" src="{{ raiz }}assets/img/{{ m.foto | replace('.webp', '-p.webp') }}" alt="{{ m.nome }}, {{ m.titulo | lower }}" loading="lazy" decoding="async">
+    <span class="esp-ficha"><b>{{ m.nome }}</b><span>{{ m.crm }} · {{ m.rqe }}</span></span>
+  </a>
+</section>
+{% endfor %}
+
+{{ chamada(c, raiz) }}
+{% endblock %}
